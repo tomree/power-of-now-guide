@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Power of Now — A Practical Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F7F4EE;
+  --warm-white: #FDFCF9;
+  --ink: #1C1A15;
+  --ink-mid: #4A4640;
+  --ink-soft: #8A857A;
+  --ink-faint: #C8C3BA;
+  --accent: #7B6E5A;
+  --accent-light: #EDE8DF;
+  --green: #4A6741;
+  --green-light: #EAF0E8;
+  --rust: #8B4A2F;
+  --rust-light: #F2EAE4;
+  --blue: #2E4A6E;
+  --blue-light: #E4EAF2;
+  --gold: #7A5E2A;
+  --gold-light: #F2EBD9;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  background: var(--warm-white);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(123,110,90,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(74,103,65,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-size: clamp(15px, 2.5vw, 17px);
+  color: var(--ink-mid);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--warm-white);
+  background: var(--ink);
+  padding: 12px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s, background 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.8s;
+}
+.hero-cta:hover { background: var(--ink-mid); transform: translateY(-1px); }
+.hero-cta svg { transition: transform 0.2s; }
+.hero-cta:hover svg { transform: translateY(2px); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  animation: fadeUp 1s ease forwards 1.2s, bob 2s ease-in-out infinite 2s;
+  opacity: 0;
+}
+
+/* ─── MAIN CONTENT ─── */
+.main { max-width: 780px; margin: 0 auto; padding: 5rem 2rem 6rem; }
+
+/* ─── CHAPTER INTRO ─── */
+.chapter {
+  margin-bottom: 5rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.chapter.visible { opacity: 1; transform: translateY(0); }
+
+.chapter-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.chapter-num {
+  font-family: 'Lora', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.chapter-line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--ink-faint);
+}
+.chapter-tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.chapter h2 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.chapter h2 em { font-style: italic; color: var(--accent); }
+
+.chapter-intro {
+  font-size: 16px;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  max-width: 600px;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+/* ─── CARDS ─── */
+.cards { display: grid; gap: 16px; }
+.cards-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 600px) { .cards-2 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--warm-white);
+  border: 0.5px solid var(--ink-faint);
+  border-radius: 16px;
+  padding: 1.4rem 1.5rem;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,26,21,0.06); }
+
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-family: 'Lora', serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.card p, .card-body {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  font-weight: 300;
+}
+.card p + p { margin-top: 8px; }
+
+.quote-block {
+  border-left: 2px solid var(--ink-faint);
+  padding: 8px 14px;
+  margin: 14px 0;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+.highlight {
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* Card colour themes */
+.card-purple .card-icon { background: #EEEDFE; }
+.card-green  .card-icon { background: var(--green-light); }
+.card-rust   .card-icon { background: var(--rust-light); }
+.card-blue   .card-icon { background: var(--blue-light); }
+.card-gold   .card-icon { background: var(--gold-light); }
+
+/* ─── ACTION STEPS ─── */
+.steps { list-style: none; padding: 0; }
+.steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 0.5px solid #E8E3D8;
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.steps li:last-child { border-bottom: none; }
+.step-num {
+  min-width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── SCENARIO CARDS (In the moment) ─── */
+.scenario {
+  background: var(--warm-white);
+  border: 0.5px solid var(--ink-faint);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+.scenario:hover { box-shadow: 0 4px 24px rgba(28,26,21,0.05); }
+
+.scenario-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+.scenario-q {
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.scenario-arrow {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s, background 0.2s;
+  color: var(--accent);
+  font-size: 13px;
+}
+.scenario.open .scenario-arrow { transform: rotate(180deg); background: var(--ink); color: var(--warm-white); }
+
+.scenario-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.scenario.open .scenario-body { max-height: 300px; }
+.scenario-inner {
+  padding: 0 1.25rem 1.2rem;
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  font-weight: 300;
+  border-top: 0.5px solid #E8E3D8;
+  padding-top: 1rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+}
+.tag-green  { background: var(--green-light);  color: var(--green); }
+.tag-rust   { background: var(--rust-light);   color: var(--rust);  }
+.tag-blue   { background: var(--blue-light);   color: var(--blue);  }
+.tag-purple { background: #EEEDFE; color: #534AB7; }
+
+/* ─── DIVIDER ─── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4rem 0;
+  color: var(--ink-faint);
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 13px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--ink-faint);
+}
+
+/* ─── CLOSING ─── */
+.closing {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 20px;
+  margin-top: 2rem;
+}
+.closing h2 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.closing h2 em { font-style: italic; color: var(--ink-faint); }
+.closing p {
+  font-size: 15px;
+  color: rgba(247,244,238,0.7);
+  line-height: 1.75;
+  max-width: 480px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ─── NAV BAR ─── */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 12px 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(253,252,249,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid transparent;
+  transition: border-color 0.3s;
+}
+.topnav.scrolled { border-bottom-color: var(--ink-faint); }
+.topnav-logo {
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink);
+}
+.topnav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.topnav-links a {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.topnav-links a:hover { color: var(--ink); }
+@media (max-width: 520px) { .topnav-links { display: none; } }
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--ink);
+  z-index: 101;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+/* ─── LARGE QUOTE ─── */
+.big-quote {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+  color: var(--ink-mid);
+  line-height: 1.55;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 4rem;
+  padding: 2.5rem 2rem;
+  border-top: 0.5px solid var(--ink-faint);
+  border-bottom: 0.5px solid var(--ink-faint);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.big-quote.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="topnav" id="topnav">
+  <span class="topnav-logo">The Power of Now</span>
+  <ul class="topnav-links">
+    <li><a href="#foundations">Foundations</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#practice">Practice</a></li>
+    <li><a href="#moments">Moments</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">A guide to Eckhart Tolle's</p>
+  <h1>The Power<br>of <em>Now</em></h1>
+  <p class="hero-subtitle">Core teachings, work anxiety reframes, and daily practices — distilled into something you can actually use.</p>
+  <a href="#foundations" class="hero-cta">
+    Begin reading
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <p class="scroll-hint">scroll to explore</p>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- BIG QUOTE -->
+  <blockquote class="big-quote js-reveal">
+    "Realise deeply that the present moment is all you ever have. Make the Now the primary focus of your life."
+  </blockquote>
+
+  <!-- ─── CHAPTER 1: FOUNDATIONS ─── -->
+  <section class="chapter js-reveal" id="foundations">
+    <div class="chapter-eyebrow">
+      <span class="chapter-num">i.</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-tag">The foundations</span>
+    </div>
+    <h2>What Tolle is really <em>saying</em></h2>
+    <p class="chapter-intro">Five core ideas that underpin everything. Read these slowly. They're simple on the surface, radical underneath.</p>
+
+    <div class="cards">
+
+      <div class="card card-purple">
+        <div class="card-icon">◈</div>
+        <h3>You are not your mind</h3>
+        <div class="card-sub">The most important insight in the book</div>
+        <div class="card-body">
+          <p>The mind is a tool — it should serve you, not run you. Most suffering comes from over-identifying with thoughts. You believe your thoughts <em>are</em> you. But Tolle argues there's a deeper you — the awareness that observes thoughts.</p>
+          <div class="quote-block">Watch the thinker. Notice the thought, then notice who is noticing it. That noticing presence is the real you.</div>
+          <p>When work stress feels overwhelming, it's your mind creating suffering — not the situation itself. The situation is neutral until the mind labels it threatening.</p>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <div class="card-icon">◎</div>
+        <h3>The present moment is all that exists</h3>
+        <div class="card-sub">Past and future only exist as thoughts, right now</div>
+        <div class="card-body">
+          <p>The past is a memory (a thought). The future is a projection (also a thought). Both only exist in the mind, in this present moment. When you're anxious about something ahead — you're in the present, thinking about a future that hasn't happened.</p>
+          <div class="quote-block">You can never be anywhere other than here.</div>
+          <p>This doesn't mean you don't plan — it means planning happens now, without the emotional weight of resistance to what is.</p>
+        </div>
+      </div>
+
+      <div class="card card-rust">
+        <div class="card-icon">⬡</div>
+        <h3>The pain body</h3>
+        <div class="card-sub">The accumulated emotional weight we carry</div>
+        <div class="card-body">
+          <p>Tolle calls it the "pain body" — accumulated emotional pain from the past that feeds off negative thinking. When things get hard, it activates and amplifies everything.</p>
+          <p>The only way to disarm it is awareness. When you recognise "my pain body is active right now," you've stepped into presence — and it loses power.</p>
+        </div>
+      </div>
+
+      <div class="card card-blue">
+        <div class="card-icon">○</div>
+        <h3>Acceptance isn't resignation</h3>
+        <div class="card-sub">The radical difference between the two</div>
+        <div class="card-body">
+          <p>Accepting a situation doesn't mean you like it, want it to stay, or won't change it. It means you stop mentally fighting against what <em>already is</em>. That resistance is where most suffering lives.</p>
+          <div class="highlight">Any action taken from acceptance is more effective than action taken from resistance. You're clearer, calmer, more focused.</div>
+        </div>
+      </div>
+
+      <div class="card card-gold">
+        <div class="card-icon">◇</div>
+        <h3>Three ways to do anything</h3>
+        <div class="card-sub">Acceptance, enjoyment, or enthusiasm</div>
+        <div class="card-body">
+          <p><strong>Acceptance</strong> — doing what needs doing, without inner resistance.</p>
+          <p><strong>Enjoyment</strong> — genuine engagement in the doing itself, not the outcome.</p>
+          <p><strong>Enthusiasm</strong> — a strong creative energy, a sense it contributes to something bigger.</p>
+          <div class="quote-block">If you can neither enjoy nor bring acceptance to what you do — stop. Otherwise you're creating suffering for yourself and others.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- ─── CHAPTER 2: WORK ─── -->
+  <section class="chapter js-reveal" id="work">
+    <div class="chapter-eyebrow">
+      <span class="chapter-num">ii.</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-tag">For work anxiety</span>
+    </div>
+    <h2>When work feels like <em>too much</em></h2>
+    <p class="chapter-intro">Tolle didn't write a business book, but his ideas apply directly to the specific flavour of suffering that work creates.</p>
+
+    <div class="cards">
+
+      <div class="card card-purple">
+        <div class="card-icon">◈</div>
+        <h3>Why work anxiety feels consuming</h3>
+        <div class="card-sub">What's actually happening</div>
+        <div class="card-body">
+          <p>Work taps into deep identity. When you resist work, you're often protecting a story about yourself — your performance, your status, how others see you. The mind treats threats to this identity like physical danger.</p>
+          <div class="quote-block">The mind left to itself will create problems that aren't there. Notice when you're solving a future problem that hasn't happened yet.</div>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <div class="card-icon">◎</div>
+        <h3>The "is there a problem right now?" test</h3>
+        <div class="card-sub">The most useful anxiety reframe</div>
+        <div class="card-body">
+          <p>When anxiety spikes, ask: <em>is there an actual problem in this exact moment?</em> Not tomorrow, not in the review — right now.</p>
+          <p>Most of the time the answer is no. You're experiencing a projection of a future moment as if it's a present crisis. The suffering is real. The cause is imagined.</p>
+          <div class="highlight">If there is a real problem: deal with it. If there isn't: notice the suffering is coming from thought, not reality. Then return to the task in front of you.</div>
+        </div>
+      </div>
+
+      <div class="card card-rust">
+        <div class="card-icon">⬡</div>
+        <h3>Stop making work mean something about you</h3>
+        <div class="card-sub">Form vs. essence</div>
+        <div class="card-body">
+          <p>Your <em>form</em> (job title, outputs, reputation) is always in flux. Your <em>essence</em> — the awareness underneath it all — doesn't change and can't be threatened by a project outcome.</p>
+          <p>This isn't toxic positivity. It's a genuine reorientation of where your sense of security comes from.</p>
+        </div>
+      </div>
+
+      <div class="card card-blue">
+        <div class="card-icon">○</div>
+        <h3>Finding presence in the work itself</h3>
+        <div class="card-sub">The quality shift</div>
+        <div class="card-body">
+          <p>When you're deep in a task — designing, writing, making — there are moments where the inner narrator goes quiet. You weren't worrying about the future; you were just doing. Tolle calls this a gateway to presence.</p>
+          <div class="quote-block">The quality of what you do is inseparable from the quality of your consciousness while doing it.</div>
+        </div>
+      </div>
+
+      <div class="card card-gold">
+        <div class="card-icon">◇</div>
+        <h3>When you genuinely can't find acceptance</h3>
+        <div class="card-sub">Tolle's honest answer</div>
+        <div class="card-body">
+          <p>If you've genuinely lost connection to your work and can't find acceptance or flow, Tolle says you face a choice: change the situation, change how you relate to it, or leave it.</p>
+          <p>Sit with this honestly: is this a <em>thinking problem</em> — the mind creating suffering — or a <em>reality problem</em> — the situation genuinely needing to change?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- ─── CHAPTER 3: DAILY PRACTICE ─── -->
+  <section class="chapter js-reveal" id="practice">
+    <div class="chapter-eyebrow">
+      <span class="chapter-num">iii.</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-tag">Daily practice</span>
+    </div>
+    <h2>Things to actually <em>do</em></h2>
+    <p class="chapter-intro">Tolle's ideas only work if they become habits. These are the practices that create the conditions for presence.</p>
+
+    <div class="cards">
+
+      <div class="card card-green">
+        <div class="card-icon">◎</div>
+        <h3>Morning — before you open anything</h3>
+        <ul class="steps">
+          <li><div class="step-num">1</div><div>Take 2–3 minutes in silence. No agenda — just notice you're breathing, notice the room, notice that you exist before anything is asked of you.</div></li>
+          <li><div class="step-num">2</div><div>Ask: what is the one thing I want to be <em>present with</em> today? Not achieve — present with. A piece of work, a conversation, even a walk.</div></li>
+          <li><div class="step-num">3</div><div>Notice any anxious thoughts about the day ahead. Don't fight them — name them. "There's a thought about that meeting." Then let it sit there and turn to what's in front of you.</div></li>
+        </ul>
+      </div>
+
+      <div class="card card-purple">
+        <div class="card-icon">◈</div>
+        <h3>During work — the one-task anchor</h3>
+        <ul class="steps">
+          <li><div class="step-num">1</div><div>Pick one task. Close everything not related to it. This isn't productivity advice — it's a presence practice. Split attention means less access to now.</div></li>
+          <li><div class="step-num">2</div><div>When the mind drifts to a future meeting, a past comment, how the work will land — just notice it, and return. No self-criticism. This is the practice.</div></li>
+          <li><div class="step-num">3</div><div>Use your body as an anchor. Feel your feet on the floor, your hands, your breath. Tolle calls body awareness the fastest route back to presence when the mind is racing.</div></li>
+        </ul>
+      </div>
+
+      <div class="card card-rust">
+        <div class="card-icon">⬡</div>
+        <h3>When anxiety spikes — the gap practice</h3>
+        <ul class="steps">
+          <li><div class="step-num">1</div><div>Stop for 60 seconds. Don't try to fix the anxiety or think your way out.</div></li>
+          <li><div class="step-num">2</div><div>Ask: what is happening in my body right now? Find where the anxiety lives — chest, jaw, breath. Just observe it.</div></li>
+          <li><div class="step-num">3</div><div>Ask: is there an actual problem in this moment? If not, name the thought: "I'm projecting a bad outcome about X."</div></li>
+          <li><div class="step-num">4</div><div>Return to one anchor — breath, sound, the sensation of your hands. Stay there 30 seconds before re-engaging.</div></li>
+        </ul>
+      </div>
+
+      <div class="card card-blue">
+        <div class="card-icon">○</div>
+        <h3>Evening — close the loop</h3>
+        <ul class="steps">
+          <li><div class="step-num">1</div><div>Close all tabs and write down anything unresolved your mind will likely return to. Externalising it means your mind doesn't feel responsible for keeping it alive.</div></li>
+          <li><div class="step-num">2</div><div>Do one physical thing to mark the transition — a walk, cooking, anything that anchors you in your body and signals the work context is closed.</div></li>
+          <li><div class="step-num">3</div><div>If work thoughts arise in the evening, don't fight them. Say: "I've noted that. It's not needed now." Then redirect to what's actually in front of you.</div></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- ─── CHAPTER 4: IN THE MOMENT ─── -->
+  <section class="chapter js-reveal" id="moments">
+    <div class="chapter-eyebrow">
+      <span class="chapter-num">iv.</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-tag">In the moment</span>
+    </div>
+    <h2>When it's actually <em>happening</em></h2>
+    <p class="chapter-intro">Quick reframes for the situations that come up most. Tap each one to expand.</p>
+
+    <div id="scenarios">
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">You're dreading a review or piece of feedback</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            The suffering is happening now, about something that hasn't happened yet. Ask: what is actually being asked of me <em>in this moment</em>? Usually it's just: sit here, breathe, wait. The review is not here yet. Only this moment is.
+            <div class="tags"><span class="tag tag-rust">future projection</span><span class="tag tag-purple">identity threat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">Work feels meaningless or joyless</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            This is Tolle's "three modalities" moment. Can you find acceptance — just doing what's needed, without resistance? Even that shift from fighting the task to simply doing it changes the experience. You don't have to love the work to be at peace while doing it.
+            <div class="tags"><span class="tag tag-green">acceptance</span><span class="tag tag-blue">three modalities</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">You're catastrophising about your future</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            The mind is extrapolating from a difficult present moment into a terrible future story. Name it out loud: "This is a catastrophe story." Then ask what's actually true right now, today — not in the imagined future.
+            <div class="tags"><span class="tag tag-rust">future thinking</span><span class="tag tag-purple">watching the mind</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">You're in a meeting and your mind won't stop</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            Drop into body sensation. Feel your feet, your seat, your hands. Hear the actual words being spoken — not your interpretation of them, just the sounds and meaning. This brings you back without anyone noticing you've done anything.
+            <div class="tags"><span class="tag tag-green">body anchor</span><span class="tag tag-blue">present focus</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">You're comparing yourself to others</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            Comparison is the mind using an imagined version of someone else's life to judge yours. Both the "other person's life" and your projected version are mental constructs. Return to: what am I actually doing, right now?
+            <div class="tags"><span class="tag tag-purple">ego / identity</span><span class="tag tag-rust">comparison</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header" onclick="toggleScenario(this)">
+          <span class="scenario-q">You feel like you can't switch off</span>
+          <span class="scenario-arrow">↓</span>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-inner">
+            This is the mind believing staying vigilant protects you. Tolle would say: whatever you need to solve will still be there tomorrow. The mental activity right now is not productive — it's compulsive. Try: "I am allowed to not think about this until tomorrow." Then redirect to something physical or sensory.
+            <div class="tags"><span class="tag tag-green">rest</span><span class="tag tag-purple">compulsive thinking</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing js-reveal">
+    <h2>The one thing to <em>remember</em></h2>
+    <p>Notice the thought — don't become it. There's a version of you that is watching the anxious thoughts, separate from them. That watcher doesn't have the problem. The thought does. Return to the watcher as often as you can.</p>
+  </div>
+
+</main>
+
+<script>
+// Progress bar
+const progress = document.getElementById('progress');
+const topnav = document.getElementById('topnav');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  progress.style.width = (scrolled / total * 100) + '%';
+  topnav.classList.toggle('scrolled', scrolled > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.js-reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Scenario accordion
+function toggleScenario(header) {
+  const scenario = header.closest('.scenario');
+  const isOpen = scenario.classList.contains('open');
+  document.querySelectorAll('.scenario').forEach(s => s.classList.remove('open'));
+  if (!isOpen) scenario.classList.add('open');
+}
+</script>
+</body>
+</html>
